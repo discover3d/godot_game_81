@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://d0h8bsfi2v1np"]
+
+[ext_resource type="PackedScene" uid="uid://07hx5gsrphux" path="res://scenes/player/player.tscn" id="1_uwrxv"]
+[ext_resource type="PackedScene" uid="uid://jrekdgi1g1fi" path="res://scenes/maps/sandbox/sandbox.tscn" id="1_yqjtg"]
+
+[node name="Game" type="Node2D"]
+
+[node name="Sandbox" parent="." instance=ExtResource("1_yqjtg")]
+
+[node name="Player" parent="." instance=ExtResource("1_uwrxv")]
+
+[node name="Camera" type="Camera2D" parent="Player"]
+zoom = Vector2(4, 4)
+position_smoothing_enabled = true

@@ -1,0 +1,138 @@
+[gd_scene load_steps=8 format=3 uid="uid://dd5r52k00c4n2"]
+
+[ext_resource type="Script" uid="uid://cte75gfdkt7nq" path="res://Scripts/millionaire_manager.gd" id="1_rnmee"]
+[ext_resource type="PackedScene" uid="uid://3vr8i4d2cm0y" path="res://Scenes/answer_button.tscn" id="2_j6rr5"]
+[ext_resource type="Script" uid="uid://dgm80h1jp0xjy" path="res://Scripts/powerup_button.gd" id="3_j6rr5"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_j6rr5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j6rr5"]
+bg_color = Color(0.197937, 0.197937, 0.197937, 1)
+border_color = Color(0.8, 0.8, 0.8, 0)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wwqu6"]
+bg_color = Color(0.990647, 0.370785, 3.85046e-07, 1)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_exdiv"]
+bg_color = Color(0.897308, 0.469403, 1.54018e-06, 1)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[node name="Millionaire" type="Node2D" node_paths=PackedStringArray("question_label", "question_counter", "http_request", "answer_buttons")]
+script = ExtResource("1_rnmee")
+question_label = NodePath("Control/question")
+question_counter = NodePath("Control/question_counter")
+http_request = NodePath("HTTPRequest")
+answer_buttons = [NodePath("Control/answer_grid/answer_button"), NodePath("Control/answer_grid/answer_button2"), NodePath("Control/answer_grid/answer_button3"), NodePath("Control/answer_grid/answer_button4")]
+
+[node name="HTTPRequest" type="HTTPRequest" parent="."]
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[node name="background" type="ColorRect" parent="Control"]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0.104303, 0.000158771, 0.214968, 1)
+
+[node name="question" type="RichTextLabel" parent="Control"]
+custom_minimum_size = Vector2(1000, 400)
+layout_mode = 2
+offset_left = 50.0
+offset_top = 50.0
+offset_right = 1870.0
+offset_bottom = 550.0
+theme_override_font_sizes/normal_font_size = 70
+text = "here is a question"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="answer_grid" type="GridContainer" parent="Control"]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 600.0
+offset_right = 1861.0
+offset_bottom = 1018.0
+theme_override_constants/h_separation = 25
+theme_override_constants/v_separation = 25
+columns = 2
+
+[node name="answer_button" parent="Control/answer_grid" instance=ExtResource("2_j6rr5")]
+layout_mode = 2
+
+[node name="answer_text" parent="Control/answer_grid/answer_button" index="0"]
+theme_override_font_sizes/font_size = 35
+
+[node name="answer_button2" parent="Control/answer_grid" instance=ExtResource("2_j6rr5")]
+layout_mode = 2
+
+[node name="answer_text" parent="Control/answer_grid/answer_button2" index="0"]
+theme_override_font_sizes/font_size = 35
+
+[node name="answer_button3" parent="Control/answer_grid" instance=ExtResource("2_j6rr5")]
+layout_mode = 2
+
+[node name="answer_text" parent="Control/answer_grid/answer_button3" index="0"]
+theme_override_font_sizes/font_size = 35
+
+[node name="answer_button4" parent="Control/answer_grid" instance=ExtResource("2_j6rr5")]
+layout_mode = 2
+
+[node name="answer_text" parent="Control/answer_grid/answer_button4" index="0"]
+theme_override_font_sizes/font_size = 35
+
+[node name="question_counter" type="RichTextLabel" parent="Control"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -200.0
+offset_bottom = 150.0
+grow_horizontal = 0
+theme_override_font_sizes/normal_font_size = 50
+text = "0/10"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="power_ups" type="HBoxContainer" parent="Control"]
+layout_mode = 1
+offset_left = 50.0
+offset_top = 50.0
+offset_right = 500.0
+offset_bottom = 150.0
+theme_override_constants/separation = 20
+
+[node name="Button" type="Button" parent="Control/power_ups"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_colors/font_disabled_color = Color(0.633757, 0.633757, 0.633757, 1)
+theme_override_colors/font_color = Color(0.207647, 0.000522267, 0.386754, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/focus = SubResource("StyleBoxEmpty_j6rr5")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_j6rr5")
+theme_override_styles/hover = SubResource("StyleBoxFlat_wwqu6")
+theme_override_styles/normal = SubResource("StyleBoxFlat_exdiv")
+text = "50:50"
+script = ExtResource("3_j6rr5")
+
+[connection signal="power_50_50" from="Control/power_ups/Button" to="." method="_on_button_power_50_50"]
+[connection signal="pressed" from="Control/power_ups/Button" to="Control/power_ups/Button" method="_on_pressed"]
+
+[editable path="Control/answer_grid/answer_button"]
+[editable path="Control/answer_grid/answer_button2"]
+[editable path="Control/answer_grid/answer_button3"]
+[editable path="Control/answer_grid/answer_button4"]

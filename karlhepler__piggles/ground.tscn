@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://blde08mefoypc"]
+
+[ext_resource type="Script" path="res://ground.gd" id="1_ko7ft"]
+[ext_resource type="PackedScene" uid="uid://dkhvj2sffnikl" path="res://hay_bale.tscn" id="1_r0red"]
+
+[node name="Ground" type="Node2D"]
+script = ExtResource("1_ko7ft")
+hay_bale_scene = ExtResource("1_r0red")
+velocity = Vector2(0, 500)
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.5
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_add_obstacle"]

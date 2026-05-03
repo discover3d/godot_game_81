@@ -1,0 +1,119 @@
+[gd_scene load_steps=8 format=3 uid="uid://4uuisjf4ub35"]
+
+[ext_resource type="Script" path="res://piggles.gd" id="1_rscdj"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_v1m6s"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1vf2l"]
+
+[sub_resource type="Animation" id="Animation_kic4i"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(103.568, 147.955)]
+}
+
+[sub_resource type="Animation" id="Animation_x0i8i"]
+resource_name = "jump_ascending"
+length = 0.15
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15),
+"transitions": PackedFloat32Array(1, 0.4),
+"update": 0,
+"values": [Vector2(103.568, 147.955), Vector2(129.429, 184.9)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.15),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"jump_float"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_cxfai"]
+resource_name = "jump_descending"
+length = 0.15
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15),
+"transitions": PackedFloat32Array(1, 2.4),
+"update": 0,
+"values": [Vector2(129.429, 184.9), Vector2(103.568, 147.955)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.15),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"jump_land"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ec8m7"]
+_data = {
+"RESET": SubResource("Animation_kic4i"),
+"jump_ascending": SubResource("Animation_x0i8i"),
+"jump_descending": SubResource("Animation_cxfai")
+}
+
+[node name="Piggles" type="CharacterBody2D"]
+motion_mode = 1
+script = ExtResource("1_rscdj")
+lane = 1
+max_velocity = Vector2(1000, 250)
+vertical_limit = 100.0
+
+[node name="Sprite" type="Sprite2D" parent="."]
+y_sort_enabled = true
+position = Vector2(4.76837e-07, 0)
+scale = Vector2(103.568, 147.955)
+texture = SubResource("PlaceholderTexture2D_v1m6s")
+
+[node name="CollisionShape" type="CollisionShape2D" parent="."]
+scale = Vector2(4.37608, 4.37608)
+shape = SubResource("CapsuleShape2D_1vf2l")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_ec8m7")
+}
+
+[node name="Airtime" type="Timer" parent="."]
+wait_time = 0.2
+one_shot = true
+
+[connection signal="timeout" from="Airtime" to="." method="jump_descend"]

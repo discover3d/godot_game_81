@@ -1,0 +1,44 @@
+[gd_scene load_steps=5 format=3 uid="uid://dw45kp6beb46l"]
+
+[ext_resource type="Script" path="res://scripts/DrawPolyLine.gd" id="1_e3bje"]
+[ext_resource type="Script" path="res://scripts/DrawEventProvider.gd" id="2_xdswu"]
+[ext_resource type="Script" path="res://scripts/ColorPicker.gd" id="3_yevpf"]
+[ext_resource type="Script" path="res://scenes/LineWidth.gd" id="4_u8cyp"]
+
+[node name="DrawPolyLine" type="Node2D"]
+script = ExtResource("1_e3bje")
+line_color = Color(0.211765, 0.231373, 0.835294, 1)
+width = 20.0
+
+[node name="DrawEventProvider" type="Node" parent="."]
+script = ExtResource("2_xdswu")
+
+[node name="ColorPickerButton" type="ColorPickerButton" parent="."]
+offset_left = 1096.0
+offset_top = 592.0
+offset_right = 1143.0
+offset_bottom = 639.0
+script = ExtResource("3_yevpf")
+
+[node name="LineWidth" type="HSlider" parent="."]
+offset_left = 1016.0
+offset_top = 624.0
+offset_right = 1087.0
+offset_bottom = 641.0
+script = ExtResource("4_u8cyp")
+
+[connection signal="initial_color_set" from="." to="ColorPickerButton" method="_on_draw_poly_line_initial_color_set"]
+[connection signal="initial_width_set" from="." to="LineWidth" method="_on_draw_poly_line_initial_width_set"]
+[connection signal="clear_drawing" from="DrawEventProvider" to="." method="_on_draw_event_provider_clear_drawing"]
+[connection signal="drawing_ended" from="DrawEventProvider" to="." method="_on_draw_event_provider_drawing_ended"]
+[connection signal="drawing_in_progress" from="DrawEventProvider" to="." method="_on_draw_event_provider_drawing_in_progress"]
+[connection signal="drawing_started" from="DrawEventProvider" to="." method="_on_draw_event_provider_drawing_started"]
+[connection signal="button_down" from="ColorPickerButton" to="DrawEventProvider" method="disable_drawing"]
+[connection signal="button_up" from="ColorPickerButton" to="DrawEventProvider" method="enable_drawing"]
+[connection signal="color_changed" from="ColorPickerButton" to="." method="_on_color_picker_button_color_changed"]
+[connection signal="drag_ended" from="LineWidth" to="DrawEventProvider" method="enable_drawing"]
+[connection signal="drag_started" from="LineWidth" to="DrawEventProvider" method="disable_drawing"]
+[connection signal="focus_entered" from="LineWidth" to="DrawEventProvider" method="disable_drawing"]
+[connection signal="focus_exited" from="LineWidth" to="DrawEventProvider" method="enable_drawing"]
+[connection signal="mouse_entered" from="LineWidth" to="DrawEventProvider" method="disable_drawing"]
+[connection signal="value_changed" from="LineWidth" to="." method="_on_line_width_value_changed"]

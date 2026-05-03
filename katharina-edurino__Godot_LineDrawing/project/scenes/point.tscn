@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://efysaah2q2xr"]
+
+[ext_resource type="Texture2D" uid="uid://ch6x7pakjfa8d" path="res://sprites/9-Slice/Ancient/white.png" id="1_odc1w"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ww7il"]
+size = Vector2(6, 6)
+
+[node name="Area2D" type="Area2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_ww7il")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_odc1w")

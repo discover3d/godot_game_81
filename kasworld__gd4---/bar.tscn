@@ -1,0 +1,30 @@
+[gd_scene load_steps=6 format=3 uid="uid://hpbksrirxv1d"]
+
+[ext_resource type="Script" uid="uid://bpusp3ev387k1" path="res://bar.gd" id="1_awxk8"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_nkspu"]
+resource_local_to_scene = true
+friction = 0.0
+bounce = 0.49
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_qyha7"]
+radius = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qyha7"]
+resource_local_to_scene = true
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_qyha7"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_qyha7")
+top_radius = 0.1
+bottom_radius = 0.1
+
+[node name="Bar" type="StaticBody3D"]
+physics_material_override = SubResource("PhysicsMaterial_nkspu")
+script = ExtResource("1_awxk8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CylinderShape3D_qyha7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_qyha7")

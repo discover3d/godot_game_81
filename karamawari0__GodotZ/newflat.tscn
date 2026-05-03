@@ -1,0 +1,163 @@
+[gd_scene load_steps=18 format=3 uid="uid://bnxkibtadkoj8"]
+
+[ext_resource type="PackedScene" uid="uid://b1i02iuil3e2u" path="res://newflat1.fbx" id="2_5nkos"]
+[ext_resource type="Texture2D" uid="uid://cfqfm6k8n4dnp" path="res://smoking_sheet.png" id="2_qf4nh"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_35dj0"]
+resource_name = "flat_tiles"
+albedo_color = Color(0.906332, 0.906332, 0.906332, 1)
+metallic = 0.4
+roughness = 0.272166
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_rsj02"]
+_surfaces = [{
+"aabb": AABB(0.00254119, 0.02, 0.0075, 0.0150609, 0.00126, 0.010625),
+"format": 34359742465,
+"index_count": 24,
+"index_data": PackedByteArray(0, 0, 2, 0, 1, 0, 3, 0, 1, 0, 2, 0, 2, 0, 0, 0, 4, 0, 4, 0, 5, 0, 2, 0, 1, 0, 3, 0, 6, 0, 6, 0, 7, 0, 1, 0, 5, 0, 7, 0, 6, 0, 5, 0, 4, 0, 7, 0),
+"name": "flat_tiles",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray(51, 29, 144, 60, 123, 20, 174, 60, 143, 194, 245, 59, 10, 138, 38, 59, 123, 20, 174, 60, 143, 194, 245, 59, 51, 29, 144, 60, 10, 215, 163, 60, 143, 194, 245, 59, 10, 138, 38, 59, 10, 215, 163, 60, 143, 194, 245, 59, 51, 29, 144, 60, 123, 20, 174, 60, 225, 122, 148, 60, 51, 29, 144, 60, 10, 215, 163, 60, 225, 122, 148, 60, 10, 138, 38, 59, 10, 215, 163, 60, 225, 122, 148, 60, 10, 138, 38, 59, 123, 20, 174, 60, 225, 122, 148, 60)
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_ywpfe"]
+resource_name = "Root Scene_Cube_002"
+_surfaces = [{
+"aabb": AABB(0.00254119, 0.02, 0.0075, 0.0150609, 0.00126, 0.010625),
+"attribute_data": PackedByteArray(102, 6, 248, 62, 154, 249, 223, 62, 0, 0, 250, 62, 102, 6, 220, 62, 154, 249, 251, 62, 154, 249, 223, 62, 0, 0, 250, 62, 154, 249, 223, 62, 154, 249, 251, 62, 154, 249, 223, 62, 102, 6, 248, 62, 102, 6, 220, 62, 102, 6, 248, 62, 154, 249, 223, 62, 154, 249, 251, 62, 102, 6, 220, 62, 0, 0, 250, 62, 102, 6, 220, 62, 0, 0, 250, 62, 154, 249, 223, 62, 0, 0, 250, 62, 154, 249, 223, 62, 0, 0, 250, 62, 102, 6, 220, 62, 102, 6, 248, 62, 154, 249, 223, 62, 154, 249, 251, 62, 154, 249, 223, 62, 154, 249, 251, 62, 102, 6, 220, 62, 102, 6, 248, 62, 102, 6, 220, 62),
+"format": 34359742487,
+"index_count": 24,
+"index_data": PackedByteArray(0, 0, 2, 0, 1, 0, 3, 0, 1, 0, 2, 0, 4, 0, 6, 0, 5, 0, 5, 0, 7, 0, 4, 0, 8, 0, 10, 0, 9, 0, 9, 0, 11, 0, 8, 0, 12, 0, 14, 0, 13, 0, 12, 0, 15, 0, 14, 0),
+"material": SubResource("StandardMaterial3D_35dj0"),
+"name": "flat_tiles",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 16,
+"vertex_data": PackedByteArray(51, 29, 144, 60, 123, 20, 174, 60, 143, 194, 245, 59, 10, 138, 38, 59, 123, 20, 174, 60, 143, 194, 245, 59, 51, 29, 144, 60, 10, 215, 163, 60, 143, 194, 245, 59, 10, 138, 38, 59, 10, 215, 163, 60, 143, 194, 245, 59, 51, 29, 144, 60, 10, 215, 163, 60, 143, 194, 245, 59, 51, 29, 144, 60, 123, 20, 174, 60, 225, 122, 148, 60, 51, 29, 144, 60, 123, 20, 174, 60, 143, 194, 245, 59, 51, 29, 144, 60, 10, 215, 163, 60, 225, 122, 148, 60, 10, 138, 38, 59, 123, 20, 174, 60, 143, 194, 245, 59, 10, 138, 38, 59, 10, 215, 163, 60, 225, 122, 148, 60, 10, 138, 38, 59, 10, 215, 163, 60, 143, 194, 245, 59, 10, 138, 38, 59, 123, 20, 174, 60, 225, 122, 148, 60, 51, 29, 144, 60, 10, 215, 163, 60, 225, 122, 148, 60, 10, 138, 38, 59, 10, 215, 163, 60, 225, 122, 148, 60, 10, 138, 38, 59, 123, 20, 174, 60, 225, 122, 148, 60, 51, 29, 144, 60, 123, 20, 174, 60, 225, 122, 148, 60, 255, 127, 255, 127, 255, 127, 254, 127, 255, 127, 255, 127, 255, 255, 255, 191, 255, 127, 255, 127, 255, 255, 255, 191, 255, 127, 255, 127, 255, 255, 255, 191, 0, 0, 255, 127, 255, 127, 0, 128, 0, 0, 255, 127, 255, 127, 0, 128, 0, 0, 255, 127, 255, 127, 0, 128, 0, 0, 255, 127, 255, 127, 0, 128, 255, 255, 255, 127, 255, 255, 255, 191, 255, 255, 255, 127, 255, 255, 255, 191, 255, 255, 255, 127, 255, 255, 255, 191, 255, 255, 255, 127, 255, 255, 255, 191, 255, 255, 255, 255, 0, 0, 255, 191, 255, 255, 255, 255, 0, 0, 255, 191, 255, 255, 255, 255, 0, 0, 255, 191, 255, 255, 255, 255, 0, 0, 255, 191)
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_rsj02")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1w10i"]
+atlas = ExtResource("2_qf4nh")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_liert"]
+atlas = ExtResource("2_qf4nh")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qeryp"]
+atlas = ExtResource("2_qf4nh")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0bjji"]
+atlas = ExtResource("2_qf4nh")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6r2sp"]
+atlas = ExtResource("2_qf4nh")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_smhnd"]
+atlas = ExtResource("2_qf4nh")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3dxf8"]
+atlas = ExtResource("2_qf4nh")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_at1a1"]
+atlas = ExtResource("2_qf4nh")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g4unp"]
+atlas = ExtResource("2_qf4nh")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6mk7u"]
+atlas = ExtResource("2_qf4nh")
+region = Rect2(576, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_arkeo"]
+atlas = ExtResource("2_qf4nh")
+region = Rect2(640, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4c7u6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1w10i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_liert")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qeryp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0bjji")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6r2sp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_smhnd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3dxf8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_at1a1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g4unp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6mk7u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_arkeo")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Root Scene" type="Node3D"]
+
+[node name="RootNode" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0505011, 0.452527, -0.0144374)
+
+[node name="Cube_002" type="MeshInstance3D" parent="RootNode"]
+transform = Transform3D(100, 0, 0, 0, -1.19209e-05, 100, 0, -100, -1.19209e-05, 0, 0, 0)
+mesh = SubResource("ArrayMesh_ywpfe")
+skeleton = NodePath("")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.590652, -0.0992168, 0.800804, -0.126961, -0.991478, -0.0291975, 0.796876, -0.0844254, -0.598215, -0.247562, 2.37139, -6.90532)
+light_color = Color(0.819905, 0.439405, 3.85046e-07, 1)
+shadow_enabled = true
+
+[node name="SpotLight3D" type="SpotLight3D" parent="."]
+transform = Transform3D(0.850002, -0.4738, -0.230238, 0.249655, -0.0225404, 0.968072, -0.463863, -0.880344, 0.0991273, 0.949806, 2.13205, -0.224065)
+visible = false
+light_color = Color(0.629714, 0.673066, 0.673995, 1)
+light_energy = 100.0
+light_size = 5.0
+spot_range = 2.06895
+spot_angle = 31.3833
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="."]
+transform = Transform3D(1.93127, 0, 0, 0, 1.76718, 0, 0, 0, 0.44054, 0.896921, 0.501614, 0.311061)
+shaded = true
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_4c7u6")
+
+[node name="Root Scene" parent="." instance=ExtResource("2_5nkos")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.396663, 0, -1.58474)
+visible = false
+
+[node name="Root Scene2" parent="." instance=ExtResource("2_5nkos")]

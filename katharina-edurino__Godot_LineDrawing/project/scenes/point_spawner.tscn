@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://dig5ksipnw8v4"]
+
+[ext_resource type="Script" path="res://scripts/DrawEventProvider.gd" id="1_mpggu"]
+[ext_resource type="PackedScene" uid="uid://efysaah2q2xr" path="res://scenes/point.tscn" id="2_knm47"]
+[ext_resource type="Script" path="res://scripts/DrawSpriteLine.gd" id="2_wuifv"]
+
+[node name="SpriteLineSolution" type="Node2D"]
+
+[node name="DrawEventProvider" type="Node2D" parent="."]
+script = ExtResource("1_mpggu")
+
+[node name="DrawSpriteLine" type="Node2D" parent="."]
+script = ExtResource("2_wuifv")
+point_to_spawn = ExtResource("2_knm47")
+
+[connection signal="drawing_ended" from="DrawEventProvider" to="DrawSpriteLine" method="_on_draw_event_provider_drawing_ended"]
+[connection signal="drawing_in_progress" from="DrawEventProvider" to="DrawSpriteLine" method="_on_draw_event_provider_drawing_in_progress"]
+[connection signal="drawing_started" from="DrawEventProvider" to="DrawSpriteLine" method="_on_draw_event_provider_drawing_started"]
